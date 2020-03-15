@@ -2,8 +2,8 @@ Welcome to the kubernetesTutorial wiki!
 
 # Katakoda Sessions
 
-[Networking](https://learning.oreilly.com/scenarios/get-started-with/9781492062097/)
-[Configmaps & Secrets](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-configmaps/9781492078869/)
-[Jobs](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-jobs/9781492078852/)
-[Helm package manager](https://learning.oreilly.com/scenarios/get-started-with/9781492062035/)
-[Pods to services communications](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-pods/9781492078838/)
+[Networking](https://learning.oreilly.com/scenarios/get-started-with/9781492062097/)  
+[Configmaps & Secrets](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-configmaps/9781492078869/)  
+[Jobs](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-jobs/9781492078852/)  
+[Helm package manager](https://learning.oreilly.com/scenarios/get-started-with/9781492062035/)  
+[Pods to services communications](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-pods/9781492078838/)  
