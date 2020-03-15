@@ -7,3 +7,5 @@ Welcome to the kubernetesTutorial wiki!
 [Jobs](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-jobs/9781492078852/)  
 [Helm package manager](https://learning.oreilly.com/scenarios/get-started-with/9781492062035/)  
 [Pods to services communications](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-pods/9781492078838/)  
+[Sidecar containers](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-sidecar/9781492078845/)  
+
