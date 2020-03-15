@@ -74,4 +74,36 @@ SECRET_PASSWORD=a62fjbd37942dcs
 ```
 
 # Consume via Volumes
-The use of environment variables for storing secrets in memory can result in them accidentally leaking. The recommended approach is to use mount them as a Volume.
+The use of environment variables for storing secrets in memory can result in them accidentally leaking. The recommended approach is to use mount them as a Volume.  
+When we define the container we mount our created volume to a particular directory. Applications will read the secrets as files from this path
+
+```yaml
+master $ cat secret-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-vol-pod
+spec:
+  volumes:
+  - name: secret-volume
+    secret:
+      secretName: test-secret
+  containers:
+    - name: test-container
+      image: alpine:latest
+      command: ["sleep", "9999"]
+      volumeMounts:
+          - name: secret-volume
+            mountPath: /etc/secret-volume
+```
+
+testing the volume secrets
+```
+master $ kubectl create -f secret-pod.yaml
+pod/secret-vol-pod created
+master $ kubectl exec -it secret-vol-pod ls /etc/secret-volume
+password  username
+master $ kubectl exec -it secret-vol-pod cat /etc/secret-volume/username
+adminmaster $ kubectl exec -it secret-vol-pod cat /etc/secret-volume/password
+a62fjbd37942dcsmaster $
+```
