@@ -9,3 +9,7 @@ Welcome to the kubernetesTutorial wiki!
 [Pods to services communications](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-pods/9781492078838/)  
 [Sidecar containers](https://learning.oreilly.com/scenarios/kubernetes-fundamentals-sidecar/9781492078845/)  
 
+# Read it laters / interesting topics
+
+https://www.wired.com/story/cryptojacking-tesla-amazon-cloud/  
+Borg vs Kubernetes
