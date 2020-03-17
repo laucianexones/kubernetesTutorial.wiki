@@ -12,4 +12,6 @@ Welcome to the kubernetesTutorial wiki!
 # Read it laters / interesting topics
 
 https://www.wired.com/story/cryptojacking-tesla-amazon-cloud/  
-Borg vs Kubernetes
+Borg vs Kubernetes  
+
+[Datacenter as a computer](https://www.morganclaypool.com/doi/pdf/10.2200/S00874ED3V01Y201809CAC046)
