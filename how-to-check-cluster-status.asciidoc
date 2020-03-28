@@ -34,7 +34,8 @@ Create & check a Pod
 master $ kubectl run nginx-one --image=nginx --generator=run-pod/v1 --port=80
 pod/nginx-one createdmaster 
 
-$ kubectl get podsNAME        READY   STATUS              RESTARTS   AGE
+$ kubectl get pods
+NAME        READY   STATUS              RESTARTS   AGE
 nginx-one   0/1     ContainerCreating   0          4s
 ```
 
@@ -48,9 +49,11 @@ kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        19mnginx-on
 ```
 The service is assigned a random Kubernetes NodePort (some value above 30000) and this next line will force the NodePort to 31111
 
+
+```
 master $ kubectl patch service nginx-one --type='json' --patch='[{"op": "replace", "path": "/spec/ports/0/nodePort", "value":31111}]'
 service/nginx-one patched
-
+```
 
 
 
