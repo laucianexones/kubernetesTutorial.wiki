@@ -56,4 +56,31 @@ service/nginx-one patched
 ```
 
 
+***
+
+## **Example 2**
+
+```
+$ kubectl create deployment first-deployment --image=katacoda/docker-http-server
+deployment.apps/first-deployment created
+
+$ kubectl get pods
+NAME                               READY   STATUS    RESTARTS   AGE
+first-deployment-666c48b44-xb957   1/1     Running   0          7s
+
+$ kubectl expose deployment first-deployment --port=80 --type=NodePort
+service/first-deployment exposed
+
+$ export PORT=$(kubectl get svc first-deployment -o go-template='{{range.spec.ports}}{{if .nodePort}}{{.nodePort}{{"\n"}}{{end}}{{end}}')
+
+$ echo "Accessing host01:$PORT"
+Accessing host01:31137
+
+$ curl host01:$PORT
+<h1>This request was processed by host: first-deployment-666c48b44-xb957</h1>
+$
+```
+
+
+
 
