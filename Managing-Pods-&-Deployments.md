@@ -229,3 +229,7 @@ NAME                                 DESIRED   CURRENT   READY   AGE
 replicaset.apps/demodep-86c57db685   5         5         3       11m
 replicaset.apps/demodep-d874fc796    1         1         1       5m34s
 ```
+
+- initContainer
+- statefulSets
+- deamonSets
