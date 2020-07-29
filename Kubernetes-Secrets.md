@@ -33,6 +33,45 @@ default-token-z9572   kubernetes.io/service-account-token   3      13m
 test-secret           Opaque                                2      1s
 ```
 
+# keeping binary files as secret
+
+first create a secret with the binary
+```
+master $ kubectl create secret generic keytab-secret2 --from-file=./secretfile  --from-literal=username=devuser
+secret/keytab-secret2 created
+master $ kubectl get secrets keytab-secret2 --output=yaml > keytab.secret.yaml
+```
+
+now create a pod with the secret, mounted as volume
+```
+master $ cat secret-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-vol-pod
+spec:
+  volumes:
+  - name: secret-volume
+    secret:
+      secretName: keytab-secret2
+  containers:
+    - name: test-container
+      image: alpine:latest
+      command: ["sleep", "9999"]
+      volumeMounts:
+          - name: secret-volume
+            mountPath: /etc/secret-volume
+```
+
+a pod will be created with the secrets, mounted as a separate volume
+```
+master $ kubectl apply -f secret-pod.yaml
+pod/secret-vol-pod created
+master $ kubectl exec -it secret-vol-pod cat /etc/secret-volume/secretfilevery secret text
+master $ kubectl exec -it secret-vol-pod cat /etc/secret-volume/username
+devusermaster $
+```
+
 # Consume via Environment Variables
 With the file secret-env.yaml we've defined a Pod which has environment variables populated from the previously created secret.
 
