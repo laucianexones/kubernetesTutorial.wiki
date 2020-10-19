@@ -10,3 +10,8 @@ kubectl describe ns dev
 
 kubectl get ns dev -o yaml
 ```
+
+## Pods and deployments
+```
+kubectl create deployment --dry-run --image=nginx --output=yaml demodep > demodep.yaml
+```
