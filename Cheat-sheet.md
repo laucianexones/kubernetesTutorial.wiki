@@ -14,4 +14,5 @@ kubectl get ns dev -o yaml
 ## Pods and deployments
 ```
 kubectl create deployment --dry-run --image=nginx --output=yaml demodep > demodep.yaml
+kubectl scale deployment demodep --replicas=3
 ```
